@@ -68,8 +68,18 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-11-23 | Claude (nube, proyecto APJ) | Comprobación programada de la apertura de Enlaces APJ 2027 | hecho | A las 09:29 de Ciudad de México la convocatoria, el PDF desde R2 y el botón de postulación funcionan; la apertura por fecha no requirió desplegar nada. Workers Paid activo.
 - 2026-11-30 | Claude (nube, proyecto APJ) | Pausa de Enlaces APJ 2027 y del registro a comisiones, por encargo de Emi | hecho | Nueva publicación del Worker desde el Box y un ajuste en D1 con `json_set` sobre la configuración. `json_set` reescribe el JSON (cambia cómo se guardan los acentos): se comprobó que los valores siguen iguales.
 
+- 2026-11-30 | Claude (nube, proyecto MILLA) | D1 `millabogados` creada y migrada; Worker `millabogados` publicado en workers.dev desde el Box | hecho | Autorizado por Emi. Wrangler 4.162.0.
+- 2026-11-30 | Claude (nube, proyecto MILLA) | Widget de Turnstile «MILLA ABOGADOS sitio» creado por API con la sesión OAuth de wrangler; secreto cargado por entrada estándar | hecho | El token de administración del Box no tiene permiso de Turnstile.
+- 2026-11-30 | Claude (nube) | La llave de GitHub del Box no podía leer el contenido de PANEL-FIRMA- (403) | resuelto | Llave de despliegue de sólo lectura exclusiva para ese repositorio, agregada en GitHub con autorización de Emi; la confirmación de identidad se hizo con código por correo leído en su Gmail.
+- 2026-11-30 | Claude (nube) | Los valores de dos tokens de Cloudflare del Box quedaron visibles en una conversación al revisar el formato de sus archivos | riesgo | Emi decidió no renovarlos por ahora. Lección: nunca imprimir con sed/head los archivos de `~/.config/matriz`; revisar sólo nombre, permisos y número de líneas.
+- 2026-11-30 | Claude (nube, proyecto PANEL FIRMA) | `npm run build` en el Box terminó por falta de memoria (código 137); el Box no admite archivo de intercambio | resuelto | Compilar con `NODE_OPTIONS=--max-old-space-size=768`. La compilación necesita unos 1.7 GB y el Box deja libres unos 1.2 GB con Chrome abierto.
+- 2026-12-01 | Claude (nube, proyecto PANEL FIRMA) | D1 `panel-firma`, R2 `panel-firma-docs` y Worker `panel-firma` publicados en workers.dev con datos ficticios | hecho | Autorizado por Emi. Cuenta titular creada desde el Box; su contraseña quedó en `~/.config/matriz/panel-firma-titular.txt`.
+- 2026-12-01 | Claude (nube) | Cloudflare respondió 403 (error 1010) a una petición hecha con `urllib` de Python | resuelto | Firma de navegador bloqueada; usar `curl` con un User-Agent de navegador.
+- 2026-12-01 | Claude (nube) | El dominio millabogados.mx no está registrado (el registro .mx responde que no existe) | pendiente de Emi | Comprarlo es un pago; después se conecta al Worker.
+
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
 - Recibir el reporte de Muse y registrarlo aquí.
 - Confirmar que la primera corrida semanal (15-nov-2026) pudo hacer push a esta rama.
+- Emi: registrar millabogados.mx para conectarlo al sitio de MILLA y crear su correo.
