@@ -1,0 +1,44 @@
+{
+ "formato": "entorno-api-v1",
+ "fecha": "2026-12-10",
+ "estado": "no_configurado",
+ "motivo": "falta el secreto ANTHROPIC_API_KEY en lianfixx/cloudfare",
+ "version": "1.1.0",
+ "version_docs": "1.0.0-beta.30",
+ "fuentes": {
+  "cf/llms.txt": "5486733a5f5d3dca",
+  "cf/get-started": "e76e6b6a3d9bde62",
+  "cf/agents": "e05e1ebeada42a39",
+  "agent-setup/claude-code": "74f33225f77ada38",
+  "agent-setup/codex": "326c6ffa4b6cf285",
+  "workers/platform/limits": "8fe4e6d626ccddff",
+  "workers-ai/platform/pricing": "6c86d929bc424107"
+ },
+ "changelog": {
+  "entradas": 17,
+  "nuevas": 17,
+  "formato": "reconocido"
+ },
+ "cf": {
+  "fallas": 0,
+  "modificado": "2026-12-10T16:50:30.404Z"
+ },
+ "motivos": [
+  "versión de cf 1.1.0 distinta de la anotada en los documentos (1.0.0-beta.30)",
+  "cambió cf/llms.txt",
+  "cambió cf/get-started",
+  "cambió cf/agents",
+  "cambió agent-setup/claude-code",
+  "cambió agent-setup/codex",
+  "cambió workers/platform/limits",
+  "cambió workers-ai/platform/pricing",
+  "17 entrada(s) nueva(s) del changelog",
+  "cambió la salida de los comandos de cf"
+ ],
+ "usos": [],
+ "costo_usd": 0.0,
+ "max_usd": 0.5,
+ "run_id": "48679535704",
+ "commit": "51f0115767132bb7d3be5ec88ecf29efc62fde55",
+ "base": {}
+}

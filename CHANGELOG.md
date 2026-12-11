@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-10 · Entorno Cloudflare por API: no_configurado
+
+- Agente: GitHub Actions (scripts/entorno_api.py)
+- Solicitud: tarea semanal «Actualizar entorno Cloudflare» por la API (pedido de Emi, «Arma los tres», 10/12/2026; ver docs/relevo-api.md).
+- Cambios: La vía API no actualizó los documentos (no_configurado: falta el secreto ANTHROPIC_API_KEY en lianfixx/cloudfare). Hace el trabajo la tarea de la suscripción.
+- Archivos: `automatizaciones/entorno-api.json`, `CHANGELOG.md`
+- Verificación: no ejecutado (sin cambios en los documentos)
+- Pendiente: relevo de la suscripción
+
 ## 2026-12-10 · Vía API de la revisión semanal de Cloudflare
 
 - Agente: Claude Code (subagente, claude-opus-5-5)
