@@ -1,0 +1,110 @@
+name: Entorno Cloudflare (API)
+
+# Vía API de la tarea semanal «Actualizar entorno Cloudflare» (skill api-relevo de lianfixx/MATRIZ; pedido de Emi,
+# «Arma los tres», 10/12/2026). Hace lo mismo que la tarea de la suscripción con créditos de API; la suscripción
+# queda de relevo y entra solo si esta corrida no dejó el estado «ok» o «sin_cambios». Ver docs/relevo-api.md.
+#   1. cf: sin IA y sin permiso de escritura, instala el CLI `cf` sin cuenta y prueba sus comandos de solo lectura.
+#   2. revisar: sin IA lee las páginas oficiales y el changelog y compara huellas; solo si algo cambió llama a la API
+#      (Haiku 5.5 decide si importa, Sonnet 5.5 propone ediciones que el código valida). Tope por corrida: max_usd.
+# El registro de Actions es público: solo imprime estado, conteos y costo.
+on:
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Ensayo: lee y decide, pero no llama a la API ni guarda nada"
+        type: boolean
+        default: false
+      max_usd:
+        description: "Tope de gasto de esta corrida en USD"
+        type: string
+        default: "0.50"
+  schedule:
+    # Domingo 11:58 de Ciudad de México = 17:58 UTC (México no tiene horario de verano desde 2022).
+    # Es solo respaldo: el reloj de GitHub puede disparar con horas de retraso o no disparar.
+    - cron: "58 17 * * 0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: entorno-api
+  cancel-in-progress: false
+
+env:
+  RAMA: claude/adoring-gauss-sd3kbr
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  cf:
+    # Código de terceros (el paquete npm `cf`): corre aparte, sin permiso de escritura y sin credenciales.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      resultado: ${{ steps.cf.outputs.resultado }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.RAMA }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Versión y comandos de cf (sin sesión)
+        id: cf
+        run: python3 scripts/entorno_api.py cf
+
+  revisar:
+    needs: cf
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.RAMA }}
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Pruebas (sin costo)
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 -m unittest discover -s ia -p 'test_*.py'
+      - name: Revisar y actualizar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CF_RESULTADO: ${{ needs.cf.outputs.resultado }}
+          SECO: ${{ inputs.seco && 'true' || 'false' }}
+          MAX_USD: ${{ inputs.max_usd || '0.50' }}
+        run: python3 scripts/entorno_api.py revisar --mensaje "$RUNNER_TEMP/mensaje.txt"
+      - name: Guardar y subir
+        if: ${{ !inputs.seco }}
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/mensaje.txt" ]; then echo "Nada que guardar."; exit 0; fi
+          permitidos='^(CHANGELOG\.md|automatizaciones/entorno-api\.json|docs/(bitacora|configurar-entorno|referencia)\.md)$'
+          otros=$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$permitidos" || true)
+          if [ -n "$otros" ]; then echo "::error::La corrida tocó archivos fuera de lo permitido; no se sube nada."; exit 1; fi
+          inicio=$(git rev-parse HEAD)
+          git add CHANGELOG.md automatizaciones/entorno-api.json docs/bitacora.md docs/configurar-entorno.md docs/referencia.md
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -F "$RUNNER_TEMP/mensaje.txt"
+          # El mismo control que corre en cada push (los push con GITHUB_TOKEN no disparan control-ia.yml).
+          python3 ia/verificar.py ci --base "$inicio" --head HEAD
+          for i in 1 2 3 4; do
+            if git pull --rebase --quiet origin "$RAMA" && git push --quiet origin "HEAD:$RAMA"; then
+              echo "Subido: commit $(git rev-parse --short HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "::warning::Intento $i de subir falló; se reintenta."; sleep $((i * 5))
+          done
+          exit 1

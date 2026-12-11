@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-10 · Vía API de la revisión semanal de Cloudflare
+
+- Agente: Claude Code (subagente, claude-opus-5-5)
+- Solicitud: Emi, 10/12/2026, en chat: «Arma los tres» (pasar a la API de Claude, con la suscripción solo de relevo, las tareas semanales de radar de video, X y Cloudflare). Este cambio cubre Cloudflare.
+- Cambios: workflow `entorno-api.yml` (manual con `seco` y `max_usd`, y domingo 11:58 de Ciudad de México como respaldo) con dos trabajos: `cf` instala el CLI sin cuenta y prueba sus comandos de solo lectura sin permiso de escritura; `revisar` lee las mismas páginas y el changelog que la tarea, compara huellas y solo si algo cambió llama a Haiku 5.5 y Sonnet 5.5, valida las ediciones en código, respeta el tope y sube a esta rama. Estado público en `automatizaciones/entorno-api.json` (lo escribe solo el script). `docs/relevo-api.md` explica las dos vías, cómo mantenerlas sincronizadas y el párrafo para la tarea. Bitácora: hallazgo de que el push de la tarea da 403 y pendientes para Emi. La tarea programada no se cambió.
+- Archivos: `.github/workflows/entorno-api.yml`, `scripts/entorno_api.py`, `scripts/test_entorno_api.py`, `docs/relevo-api.md` (nuevos); `docs/bitacora.md`, `CHANGELOG.md`.
+- Verificación: `python3 -m unittest discover -s scripts -p 'test_*.py'` → aprobado (28); `python3 -m unittest discover -s ia -p 'test_*.py'` → aprobado; corrida local de `revisar` sin red → `fallo` con motivo, como se espera; corrida real en Actions → no ejecutado (la prueba Emi o la sesión principal).
+- Pendiente: secreto `ANTHROPIC_API_KEY`, agregar el repositorio a la tarea y pegar el párrafo (ver «Pendientes» de `docs/bitacora.md`).
+
 ## 2026-11-25 · Control automático entre IA (registro y secretos)
 
 - Agente: claude.ai (sesión en la nube desde Claude in Chrome, claude-opus-5-5)

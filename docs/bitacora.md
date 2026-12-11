@@ -76,10 +76,14 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-01 | Claude (nube, proyecto PANEL FIRMA) | D1 `panel-firma`, R2 `panel-firma-docs` y Worker `panel-firma` publicados en workers.dev con datos ficticios | hecho | Autorizado por Emi. Cuenta titular creada desde el Box; su contraseña quedó en `~/.config/matriz/panel-firma-titular.txt`.
 - 2026-12-01 | Claude (nube) | Cloudflare respondió 403 (error 1010) a una petición hecha con `urllib` de Python | resuelto | Firma de navegador bloqueada; usar `curl` con un User-Agent de navegador.
 - 2026-12-01 | Claude (nube) | El dominio millabogados.mx no está registrado (el registro .mx responde que no existe) | pendiente de Emi | Comprarlo es un pago; después se conecta al Worker.
+- 2026-12-10 | Claude Code (sesión con Emi) | Vía API de la tarea semanal: workflow «Entorno Cloudflare (API)» (`.github/workflows/entorno-api.yml`), `scripts/entorno_api.py` con sus pruebas y `docs/relevo-api.md` | hecho, sin corrida real | Sin cambios no llama al modelo (costo 0); con cambios usa Haiku 5.5 y Sonnet 5.5 con tope de 0.50 USD por corrida. La suscripción queda de relevo. Pedido de Emi: «Arma los tres».
+- 2026-12-10 | Claude Code (sesión con Emi) | Hallazgo: ninguna corrida de la tarea semanal ha llegado al repositorio. La del 29-nov hizo la revisión (`cf` 1.0.0-rc.6) pero su push dio 403 porque lianfixx/cloudfare no está entre las fuentes de la tarea | pendiente de Emi | Los documentos siguen en beta.30; la primera corrida de la vía API los pondrá al día.
+- 2026-12-10 | Claude Code (sesión con Emi) | Desde la sesión en la nube no se alcanzan developers.cloudflare.com ni registry.npmjs.org | sin efecto | La vía API se probó con páginas y respuestas ficticias; la lectura real la hace GitHub Actions.
 
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
 - Recibir el reporte de Muse y registrarlo aquí.
-- Confirmar que la primera corrida semanal (15-nov-2026) pudo hacer push a esta rama.
 - Emi: registrar millabogados.mx para conectarlo al sitio de MILLA y crear su correo.
+- Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
+- Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
