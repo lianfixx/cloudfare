@@ -87,6 +87,9 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-22 | Claude (nube) | Panel `panel-milla` publicado desde la rama `claude/intake-sitio-milla` con la entrada `/api/intake` (firma HMAC, apagada sin secretos); secretos `MILLA_INTAKE_SECRET` e `INTAKE_FIRM_ID` subidos con `wrangler secret bulk` desde un archivo privado | hecho | Van como secretos y no como variables: el script de preparación del Panel reescribe `vars` en cada despliegue. Sin firma responde 401; en `panel-firma` la ruta no existe.
 - 2026-12-22 | Claude (nube) | Sitio `millabogados` publicado con Service Binding `PANEL` → `panel-milla`, migración 0004 y el mismo secreto | hecho | Entre Workers de la misma cuenta se usa Service Binding, no `fetch` a `*.workers.dev`. Las entregas pendientes se reintentan en el cron de cada hora.
 - 2026-12-22 | Claude (nube) | El control de envío del Panel revisa todos los commits entre la punta remota de la rama y la nueva; una rama nueva desde `main` solo revisa los propios | aprendizaje | Para trabajo nuevo del Panel, rama nueva desde `origin/main`.
+- 2026-12-22 | Claude (nube) | Prueba de punta a punta sitio → Panel de MILLA con un folio ficticio insertado en la D1 del sitio | hecho | El cron de las 04:07 UTC lo entregó por el Service Binding (`panel_status` = `entregado`) y `panel-milla` creó un cliente y una tarea con dueño `sistema:sitio`. Después se borraron el folio, los dos registros, su lote de importación y su evento de auditoría; ambas bases quedaron en cero.
+- 2026-12-22 | Claude (nube) | Un folio de prueba con formato distinto al real (`FOLIO-AAAAMMDD-XXXX`, con 4 caracteres de A-Z y 2-9) se ve en la bandeja pero no se puede abrir | aprendizaje | En pruebas futuras, usar folios ficticios con el formato real.
+- 2026-12-22 | Claude (nube) | Estado DNS de millabogados.com consultado por DNS público: IONOS, MX `mx00`/`mx01`, un solo SPF en la raíz, sin DKIM ni DMARC | hecho | Para Resend se decidió enviar desde un subdominio (`avisos.`) para no tocar el correo actual. El cambio de DNS lo hace Emi en IONOS: el freno de la sesión bloquea cambios de DNS hechos por un agente.
 
 ## Pendientes
 
@@ -94,5 +97,6 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Recibir el reporte de Muse y registrarlo aquí.
 - Emi: registrar millabogados.mx para conectarlo al sitio de MILLA y crear su correo.
 - Emi: cambiar la contraseña del Panel de MILLA y activar su segundo factor.
+- Emi: dar de alta el dominio de envío en Resend y sus registros en IONOS (guía entregada el 22-dic); luego Claude configura el remitente y publica.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
