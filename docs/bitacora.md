@@ -79,11 +79,16 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-10 | Claude Code (sesión con Emi) | Vía API de la tarea semanal: workflow «Entorno Cloudflare (API)» (`.github/workflows/entorno-api.yml`), `scripts/entorno_api.py` con sus pruebas y `docs/relevo-api.md` | hecho, sin corrida real | Sin cambios no llama al modelo (costo 0); con cambios usa Haiku 5.5 y Sonnet 5.5 con tope de 0.50 USD por corrida. La suscripción queda de relevo. Pedido de Emi: «Arma los tres».
 - 2026-12-10 | Claude Code (sesión con Emi) | Hallazgo: ninguna corrida de la tarea semanal ha llegado al repositorio. La del 29-nov hizo la revisión (`cf` 1.0.0-rc.6) pero su push dio 403 porque lianfixx/cloudfare no está entre las fuentes de la tarea | pendiente de Emi | Los documentos siguen en beta.30; la primera corrida de la vía API los pondrá al día.
 - 2026-12-10 | Claude Code (sesión con Emi) | Desde la sesión en la nube no se alcanzan developers.cloudflare.com ni registry.npmjs.org | sin efecto | La vía API se probó con páginas y respuestas ficticias; la lectura real la hace GitHub Actions.
+- 2026-12-22 | Claude (nube, sitio de MILLA) | D1 `panel-milla`, R2 `panel-milla-docs` y Worker `panel-milla` creados y publicados con el código de `main` del Panel: instancia aparte para MILLA ABOGADOS, sin datos compartidos con `panel-firma` | hecho | Pedido de Emi: «el panel … debe funcionar tanto para Castorena y para Milla, todo separado». Cuenta titular creada desde el Box; los datos de acceso se enviaron a Emi por correo.
+- 2026-12-22 | Claude (nube) | Clave de instalación `SETUP_TOKEN` retirada de `panel-milla` con `wrangler secret delete`; en `panel-firma` ya no existía (código 10056, «Binding not found») | hecho | Autorizado por Emi («Si»). Quitar también la línea del archivo de secretos del Box, o `--secrets-file` la vuelve a subir. Ambas instancias responden `setupEnabled: false`.
+- 2026-12-22 | Claude (nube) | El control de envío del Panel bloquea una rama que avanza hasta `main`, porque revisa también los commits de otras IA en ese tramo | resuelto | Hacer el commit propio sobre la punta anterior de la rama, sin arrastrar `main`.
+- 2026-12-22 | Claude (nube) | Turnstile del sitio de MILLA probado de punta a punta con las claves de prueba en `wrangler dev` y Chromium | hecho | Las claves de prueba ahora sólo valen con `TURNSTILE_TEST_MODE=1`; con las claves reales, un navegador automatizado recibe 600010 (esperado).
 
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
 - Recibir el reporte de Muse y registrarlo aquí.
 - Emi: registrar millabogados.mx para conectarlo al sitio de MILLA y crear su correo.
+- Emi: cambiar la contraseña del Panel de MILLA y activar su segundo factor.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
