@@ -90,6 +90,10 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-22 | Claude (nube) | Prueba de punta a punta sitio → Panel de MILLA con un folio ficticio insertado en la D1 del sitio | hecho | El cron de las 04:07 UTC lo entregó por el Service Binding (`panel_status` = `entregado`) y `panel-milla` creó un cliente y una tarea con dueño `sistema:sitio`. Después se borraron el folio, los dos registros, su lote de importación y su evento de auditoría; ambas bases quedaron en cero.
 - 2026-12-22 | Claude (nube) | Un folio de prueba con formato distinto al real (`FOLIO-AAAAMMDD-XXXX`, con 4 caracteres de A-Z y 2-9) se ve en la bandeja pero no se puede abrir | aprendizaje | En pruebas futuras, usar folios ficticios con el formato real.
 - 2026-12-22 | Claude (nube) | Estado DNS de millabogados.com consultado por DNS público: IONOS, MX `mx00`/`mx01`, un solo SPF en la raíz, sin DKIM ni DMARC | hecho | Para Resend se decidió enviar desde un subdominio (`avisos.`) para no tocar el correo actual. El cambio de DNS lo hace Emi en IONOS: el freno de la sesión bloquea cambios de DNS hechos por un agente.
+- 2026-12-23 | Claude (nube) | El Box ya no puede traer código de GitHub por SSH («Permission denied (publickey)») | resuelto con rodeo | No se tocó su llave. El commit se pasó como parche comprimido, en base64 y en partes de 22 KB, por la terminal del Box; se comprobó el sha256 y que el árbol aplicado fuera idéntico al del commit. Pendiente de Emi: si el Box recibe una llave nueva de solo lectura.
+- 2026-12-23 | Claude (nube) | Un subagente que copiaba el parche al Box se quedó esperando un permiso que nadie vio | aprendizaje | El trabajo en el Box se hace desde la conversación principal, no con subagentes en segundo plano.
+- 2026-12-23 | Claude (nube) | Nueva publicación de `panel-milla` desde el Box: supresión ARCO desde el sitio y «Suprimir datos» en la papelera | hecho | Sin migraciones nuevas. La entrada del sitio y el despacho que la recibe son secretos del Worker, así que la publicación los conserva. Comprobado en línea: las dos rutas de entrada responden 401 sin firma. `panel-firma` no se tocó.
+- 2026-12-23 | Claude (nube) | El freno de commits del sitio de MILLA marca como secreto una línea de prueba que genera una llave aleatoria | pendiente de Emi | Falso positivo: no hay clave real. No se rodea ni se edita la política; mientras Emi decide, la versión nueva del sitio y su migración 0005 no se publican.
 
 ## Pendientes
 
@@ -100,3 +104,5 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: dar de alta el dominio de envío en Resend y sus registros en IONOS (guía entregada el 22-dic); luego Claude configura el remitente y publica.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
+- Emi: decidir el falso positivo del freno en la prueba del sitio de MILLA; sin eso no se publica su versión nueva.
+- Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.
