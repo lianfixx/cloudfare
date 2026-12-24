@@ -94,6 +94,7 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-23 | Claude (nube) | Un subagente que copiaba el parche al Box se quedó esperando un permiso que nadie vio | aprendizaje | El trabajo en el Box se hace desde la conversación principal, no con subagentes en segundo plano.
 - 2026-12-23 | Claude (nube) | Nueva publicación de `panel-milla` desde el Box: supresión ARCO desde el sitio y «Suprimir datos» en la papelera | hecho | Sin migraciones nuevas. La entrada del sitio y el despacho que la recibe son secretos del Worker, así que la publicación los conserva. Comprobado en línea: las dos rutas de entrada responden 401 sin firma. `panel-firma` no se tocó.
 - 2026-12-23 | Claude (nube) | El freno de commits del sitio de MILLA marca como secreto una línea de prueba que genera una llave aleatoria | pendiente de Emi | Falso positivo: no hay clave real. No se rodea ni se edita la política; mientras Emi decide, la versión nueva del sitio y su migración 0005 no se publican.
+- 2026-12-24 | Claude (nube) | Copia del cambio pendiente del sitio de MILLA guardada en el Box, en ocho partes de 22 KB | hecho | Se comprobó cada parte y el sha256 del archivo armado, y `xz -t` pasó. No se aplicó: espera la decisión de Emi sobre el freno. Una letra se copió mal en una parte; se encontró comparando hashes por bloques de 1000 y 100 caracteres. Al pasar texto a mano, comprobar cada parte antes de seguir.
 
 ## Pendientes
 
