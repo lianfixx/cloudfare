@@ -112,6 +112,9 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-25 | Claude (nube) | Workers Builds ensayado para el sitio y el Panel de MILLA: los comandos de compilación y `wrangler deploy --dry-run` pasan en copias limpias con Node 24 | listo para que Emi lo conecte | Publica desde GitHub sin Box, terminal ni claves; incluido en el plan. Lo conecta Emi porque da a Cloudflare acceso a los repositorios.
 - 2026-12-25 | Claude (nube) | El Box dormido tiene fecha de borrado: 24-ene-2027 | aviso | `box_status` la muestra (`deletes_at_ms`). Guarda respaldos de las bases y copias locales de secretos.
 - 2026-12-25 | Claude (nube) | `panel-milla` ya no tiene el secreto `SETUP_TOKEN` (revisado por nombre, sin ver valores) | hecho | Falta revisar en el Box que su archivo local de secretos tampoco lo tenga, para que no regrese con `--secrets-file`.
+- 2026-12-25 | Claude (nube) | Migración 0007 aplicada en la base del sitio de MILLA desde la nube, con marcador de Time Travel antes | hecho | Sólo agrega columnas e índices; el sitio en línea sigue respondiendo bien. `panel-milla` no tiene migraciones pendientes.
+- 2026-12-25 | Claude (nube) | Conexión de Workers Builds por la API desde la nube: no hay ninguna conexión con GitHub en la cuenta | la hace Emi | La autorización de Cloudflare en GitHub se da en el navegador. El Panel de MILLA se compila con `npm run build:milla`, sin variables que capturar.
+- 2026-12-25 | Claude (nube) | wrangler 4.162 rechaza la configuración que genera el Panel de MILLA (`legacy_env` ya no existe); la 4.92 del propio repositorio la acepta | aviso | Usar siempre el wrangler de cada repositorio (`npx wrangler` dentro de su carpeta). Antes de subir la versión en el Panel, quitar ese campo.
 
 ## Pendientes
 
