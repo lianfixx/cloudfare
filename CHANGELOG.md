@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-25 · Bitácora: npm de Workers Builds y nombre del Worker conectado
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 25/12/2026 sobre el sitio de MILLA.
+- Cambios: dos líneas nuevas en la bitácora y dos filas en «Si algo falla».
+- Archivos: `docs/bitacora.md`, `docs/configurar-entorno.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: Emi conecta los dos Workers con GitHub o recarga el Box; después Claude publica y comprueba.
+
 ## 2026-12-25 · Bitácora: migración 0007 aplicada, conexión con GitHub pendiente de Emi y versión de wrangler
 
 - Agente: Claude Code (sesión en la nube)

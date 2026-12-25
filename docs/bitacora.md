@@ -115,6 +115,8 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-25 | Claude (nube) | Migración 0007 aplicada en la base del sitio de MILLA desde la nube, con marcador de Time Travel antes | hecho | Sólo agrega columnas e índices; el sitio en línea sigue respondiendo bien. `panel-milla` no tiene migraciones pendientes.
 - 2026-12-25 | Claude (nube) | Conexión de Workers Builds por la API desde la nube: no hay ninguna conexión con GitHub en la cuenta | la hace Emi | La autorización de Cloudflare en GitHub se da en el navegador. El Panel de MILLA se compila con `npm run build:milla`, sin variables que capturar.
 - 2026-12-25 | Claude (nube) | wrangler 4.162 rechaza la configuración que genera el Panel de MILLA (`legacy_env` ya no existe); la 4.92 del propio repositorio la acepta | aviso | Usar siempre el wrangler de cada repositorio (`npx wrangler` dentro de su carpeta). Antes de subir la versión en el Panel, quitar ese campo.
+- 2026-12-25 | Claude (nube) | El ensayo de Workers Builds para el Panel de MILLA usó npm 11, pero Cloudflare instala con npm 10.9.2 y con esa versión `npm ci` falla | corregido antes de conectar | Fijar `"packageManager": "npm@<versión exacta>"` en `package.json`: es la única forma de cambiar el npm de Workers Builds. Regla: ensayar con las versiones de su página «Build image».
+- 2026-12-25 | Claude (nube) | Workers Builds cambia el nombre de la configuración por el del Worker conectado (`WRANGLER_CI_OVERRIDE_NAME`) y sólo lo advierte: conectado al Worker equivocado, publicaría una instancia con la base de otra | corregido en el Panel | El Deploy command es `npm run deploy:milla`, que se detiene si no coincide.
 
 ## Pendientes
 

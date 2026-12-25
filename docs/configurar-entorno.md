@@ -137,6 +137,8 @@ Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pid
 | `zsh: no such file or directory: /plugin` | Escribiste un comando de Claude Code en la Terminal. Primero `claude`, y ya dentro, `/plugin …` |
 | «Control entre IA» en rojo después de subir la bitácora | El push no trae una entrada nueva en `CHANGELOG.md` con la línea «- Agente:». Va en el mismo commit; los rojos anteriores no se arreglan reescribiendo la historia |
 | Un Worker pasa las pruebas y `wrangler deploy --dry-run`, pero responde 500 o no arranca («Incorrect type for map entry») | El ensayo no lo ejecuta. El módulo principal sólo puede exportar funciones, clases u objetos: un texto o un número va en otro archivo. Antes de publicar, levantarlo con `wrangler dev --local` y pedir una página |
+| Workers Builds falla al instalar: «npm ci can only install packages when… are in sync» | Cloudflare instala con npm 10.9.2 aunque use Node 24. Fija `"packageManager": "npm@<versión exacta>"` en `package.json` y ensaya con esa versión |
+| Workers Builds advierte «Failed to match Worker name» | El repositorio está conectado a otro Worker y publicaría ahí. Conéctalo al que dice la configuración |
 | `zsh: command not found: claude` | Falta Claude Code de terminal: `curl -fsSL https://claude.ai/install.sh \| bash`, cierra y abre la Terminal. Si sigue: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `command not found: cf` | Cierra y abre la Terminal. Si sigue, la carpeta global de npm no está en tu `PATH` (`npm prefix -g`) |
 | `EACCES` al instalar con npm | npm no tiene permiso en su carpeta. No uses `sudo`: instala Node desde nodejs.org o con nvm y repite |
