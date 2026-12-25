@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-25 · Bitácora: Panel y sitio de MILLA publicados desde la nube, y aviso diario de la bandeja
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 25/12/2026: «Hazlo tú de manera perfecta».
+- Cambios: cinco líneas nuevas en la bitácora, dos filas en «Si algo falla» y los pendientes al día (publicar ya no depende del Box ni de GitHub).
+- Archivos: `docs/bitacora.md`, `docs/configurar-entorno.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: lo de Emi está en «Pendientes» de la bitácora.
+
 ## 2026-12-25 · Bitácora: npm de Workers Builds y nombre del Worker conectado
 
 - Agente: Claude Code (sesión en la nube)
