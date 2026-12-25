@@ -96,6 +96,14 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-23 | Claude (nube) | El freno de commits del sitio de MILLA marca como secreto una línea de prueba que genera una llave aleatoria | pendiente de Emi | Falso positivo: no hay clave real. No se rodea ni se edita la política; mientras Emi decide, la versión nueva del sitio y su migración 0005 no se publican.
 - 2026-12-24 | Claude (nube) | Copia del cambio pendiente del sitio de MILLA guardada en el Box, en ocho partes de 22 KB | hecho | Se comprobó cada parte y el sha256 del archivo armado, y `xz -t` pasó. No se aplicó: espera la decisión de Emi sobre el freno. Una letra se copió mal en una parte; se encontró comparando hashes por bloques de 1000 y 100 caracteres. Al pasar texto a mano, comprobar cada parte antes de seguir.
 
+- 2026-12-24 | Emi | Decisión («Sí»): el freno del sitio de MILLA acepta como falso positivo la línea de prueba que genera una llave aleatoria, y se publica el sitio con su migración 0005 | hecho | Claude registró la excepción ligada a la huella de esa línea; deja de valer si la línea cambia.
+- 2026-12-24 | Claude (nube) | Sitio de MILLA: respaldo de su D1 con `wrangler d1 export`, migración 0005 en remoto y publicación desde el Box | hecho | Las migraciones van antes del código que las usa. El respaldo queda en el Box, fuera de los repositorios y legible sólo por su dueño.
+- 2026-12-24 | Claude (nube) | Comprobación del sitio publicado: archivos idénticos al commit, cabeceras de seguridad, API sin sesión en 401 o 403, URL de versión en 404, Issues sin problemas | hecho | El Panel de MILLA tiene el asistente con modelo apagado (le faltan la variable y el secreto que lo encienden).
+- 2026-12-24 | Claude (nube) | Prueba de punta a punta de la supresión ARCO sitio → Panel de MILLA con un folio ficticio | hecho | El cron de las 00:07 UTC del 25 lo entregó; la cancelación simulada la pidió el de la 01:07 UTC y el Panel dejó «Datos suprimidos (folio)» sin datos personales. Después se limpiaron las dos bases y quedaron como antes.
+- 2026-12-24 | Claude (nube) | Turnstile en el Chrome del Box: el widget carga y Cloudflare rechaza la verificación (segunda vez) | aprendizaje | Un agente no puede probar los formularios públicos: lo hace una persona. Subido a «Si algo falla» de `docs/configurar-entorno.md`.
+- 2026-12-24 | Claude (nube) | `wrangler tail --format json` en segundo plano en el Box (con `nohup` y `timeout`) para ver las corridas del cron | aprendizaje | El archivo guarda datos de cada petición: se borró al terminar, igual que el folio de prueba. La D1 de `panel-milla` se consulta con `--config dist/server/wrangler.json`, porque su configuración está en la salida del build.
+- 2026-12-24 | Claude (nube) | Un conteo de todas las tablas con muchos `UNION ALL` falló en D1 («too many terms in compound SELECT») | resuelto | Un solo `SELECT json_object(...)` con una subconsulta por tabla sí funciona.
+
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
@@ -105,5 +113,6 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: dar de alta el dominio de envío en Resend y sus registros en IONOS (guía entregada el 22-dic); luego Claude configura el remitente y publica.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
-- Emi: decidir el falso positivo del freno en la prueba del sitio de MILLA; sin eso no se publica su versión nueva.
+- Emi: volver a entrar a la bandeja del sitio de MILLA (la publicación cerró las sesiones). Después, desde su teléfono, enviar un mensaje y pedir una cita de prueba; luego, suprimirlos desde la bandeja.
+- Emi: crear la automatización de Issues del sitio de MILLA (necesita un destino suyo) o, mientras tanto, revisar Issues y la bandeja a diario.
 - Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.

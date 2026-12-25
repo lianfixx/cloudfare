@@ -142,3 +142,4 @@ Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pid
 | Claude Code bloquea un comando | Es el modo de permisos. Lee el comando y apruébalo tú si es lo que pediste; no lo fuerces a ciegas |
 | El agente no encuentra un comando | Pídele `cf cli search "<tarea>"` o «revisa la documentación de cf» |
 | Varias cuentas y pregunta cuál | Elige una; `cf` la recuerda por proyecto. Para cambiarla, `cf auth login --force` desde el proyecto |
+| Turnstile rechaza la verificación en el navegador del Box (o en otro automatizado) | Es lo esperado: Cloudflare detecta la automatización. No se rodea. Los formularios los prueba una persona desde su navegador; el agente prueba la entrega con un registro ficticio en D1 y lo borra al terminar |
