@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-25 · Bitácora: Worker que no arrancaba, Workers Builds como vía sin Box y dos commits sin registrar
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 25/12/2026 sobre el sitio de MILLA («revisa que se cumpla con todo lo que te dije anteriormente palabra por palabra de manera perfecta»).
+- Cambios: la bitácora suma el defecto de arranque del sitio de MILLA y su regla, el ensayo de Workers Builds, la fecha de borrado del Box y el estado de `SETUP_TOKEN`; sus pendientes ya no mandan publicar un commit que no arranca. `docs/configurar-entorno.md` agrega Workers Builds y el síntoma del Worker que no arranca. Esta entrada registra también dos commits de la bitácora que se subieron sin entrada aquí: eae8633 (30/11/2026, pausa de Enlaces APJ 2027 publicada) y 01d22b4 (01/12/2026, MILLA y PANEL FIRMA en Cloudflare).
+- Archivos: `docs/bitacora.md`, `docs/configurar-entorno.md`, `CHANGELOG.md`
+- Verificación: `python3 ia/verificar.py ci --base 19391c9 --head HEAD` → aprobado; revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados.
+- Pendiente: Emi conecta los dos Workers con GitHub o recarga el Box; después Claude publica y comprueba.
+
 ## 2026-12-25 · Bitácora: sitio de MILLA sin publicar por el Box sin saldo, límite de la nube y control en rojo
 
 - Agente: Claude Code (sesión en la nube)

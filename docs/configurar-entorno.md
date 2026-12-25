@@ -126,7 +126,7 @@ Emi pidió que ni GitHub ni Cloudflare le vuelvan a pedir códigos ni aprobacion
 | Sesiones en la nube con el entorno «Default» | El guardado en el formulario seguro de ese entorno; el 25-dic-2026 alcanzó Workers y D1 (lo demás sin revisar) | `CLOUDFLARE_API_TOKEN=proxy-injected` |
 | Mac de Emi | Ninguno: ahí `cf auth login` lo aprueba Emi una sola vez y la sesión se guarda | Sesión de `cf` |
 
-En una sesión en la nube, el proxy pone el token en **cada** llamada a la API de Cloudflare. Sirve para D1 (Time Travel, exportación, migraciones) y para leer la cuenta, pero `wrangler deploy` de un Worker con archivos estáticos falla con `401` en `/workers/assets/upload`, porque esa subida exige su propia llave temporal y el proxy la reemplaza (25-dic-2026). Esos Workers se publican desde el Box o la Mac.
+En una sesión en la nube, el proxy pone el token en **cada** llamada a la API de Cloudflare. Sirve para D1 (Time Travel, exportación, migraciones) y para leer la cuenta, pero `wrangler deploy` de un Worker con archivos estáticos falla con `401` en `/workers/assets/upload`, porque esa subida exige su propia llave temporal y el proxy la reemplaza (25-dic-2026). Esos Workers se publican desde el Box, la Mac o con Workers Builds, que compila en Cloudflare desde GitHub, sin costo dentro del plan (lo conecta Emi una vez en Settings › Builds del Worker).
 
 Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pide verificación): en la computadora virtual, la llave «Matriz administración (Claude)» lo hace por la API. Ver `docs/PANEL.md` («Mantenimiento sin códigos») en lianfixx/MATRIZ. Ningún valor se escribe en el repositorio, la bitácora ni el chat.
 
@@ -136,6 +136,7 @@ Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pid
 |---|---|
 | `zsh: no such file or directory: /plugin` | Escribiste un comando de Claude Code en la Terminal. Primero `claude`, y ya dentro, `/plugin …` |
 | «Control entre IA» en rojo después de subir la bitácora | El push no trae una entrada nueva en `CHANGELOG.md` con la línea «- Agente:». Va en el mismo commit; los rojos anteriores no se arreglan reescribiendo la historia |
+| Un Worker pasa las pruebas y `wrangler deploy --dry-run`, pero responde 500 o no arranca («Incorrect type for map entry») | El ensayo no lo ejecuta. El módulo principal sólo puede exportar funciones, clases u objetos: un texto o un número va en otro archivo. Antes de publicar, levantarlo con `wrangler dev --local` y pedir una página |
 | `zsh: command not found: claude` | Falta Claude Code de terminal: `curl -fsSL https://claude.ai/install.sh \| bash`, cierra y abre la Terminal. Si sigue: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `command not found: cf` | Cierra y abre la Terminal. Si sigue, la carpeta global de npm no está en tu `PATH` (`npm prefix -g`) |
 | `EACCES` al instalar con npm | npm no tiene permiso en su carpeta. No uses `sudo`: instala Node desde nodejs.org o con nvm y repite |
