@@ -104,6 +104,11 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-24 | Claude (nube) | `wrangler tail --format json` en segundo plano en el Box (con `nohup` y `timeout`) para ver las corridas del cron | aprendizaje | El archivo guarda datos de cada petición: se borró al terminar, igual que el folio de prueba. La D1 de `panel-milla` se consulta con `--config dist/server/wrangler.json`, porque su configuración está en la salida del build.
 - 2026-12-24 | Claude (nube) | Un conteo de todas las tablas con muchos `UNION ALL` falló en D1 («too many terms in compound SELECT») | resuelto | Un solo `SELECT json_object(...)` con una subconsulta por tabla sí funciona.
 
+- 2026-12-25 | Claude (nube) | El Box no respondió: sin saldo (su tiempo de máquina se paga con créditos y la cartera está vacía) | bloqueado | Recargarlo cuesta: lo decide Emi. Sin Box no se pudo publicar la versión nueva del sitio de MILLA.
+- 2026-12-25 | Claude (nube) | Sitio de MILLA desde la sesión en la nube, con el token que inyecta el entorno: marcador de Time Travel, exportación de la D1 y migración 0006 en remoto | hecho | Wrangler toma el proxy solo (avisa «Proxy environment variables detected») y con `CLOUDFLARE_API_TOKEN=proxy-injected` funcionan las operaciones de D1. El respaldo quedó en la sesión, que es temporal: la recuperación que dura es Time Travel (7 días en el plan gratuito) y el respaldo del 24-dic en el Box.
+- 2026-12-25 | Claude (nube) | `wrangler deploy` del sitio de MILLA desde la sesión en la nube | error | `401 Unauthorized` en `/workers/assets/upload`: el proxy pone el token en cada llamada a la API de Cloudflare y reemplaza la llave temporal que exige la subida de archivos estáticos. No se creó versión; sigue en línea la del 24-dic. Los Workers con archivos estáticos se publican desde el Box o la Mac. Anotado en `docs/configurar-entorno.md`.
+- 2026-12-25 | Claude (nube) | Seis pushes de esta bitácora (del 0def700 al 97f00d1) quedaron en rojo en «Control entre IA» | corregido | No traían entrada nueva en `CHANGELOG.md` con «- Agente:». Desde este push va la entrada; los rojos anteriores no se reescriben. Subido a «Si algo falla».
+
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
@@ -116,3 +121,5 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: volver a entrar a la bandeja del sitio de MILLA (la publicación cerró las sesiones). Después, desde su teléfono, enviar un mensaje y pedir una cita de prueba; luego, suprimirlos desde la bandeja.
 - Emi: crear la automatización de Issues del sitio de MILLA (necesita un destino suyo) o, mientras tanto, revisar Issues y la bandeja a diario.
 - Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.
+- Emi: recargar el Box (sin saldo desde el 25-dic) o decidir otra vía para publicar. La versión nueva del sitio de MILLA (commit b8ee94e) espera, con su migración 0006 ya aplicada.
+- Claude: con el Box de vuelta, publicar el sitio de MILLA (traer la rama por HTTPS, comprobar el commit, `npm ci && npm test`, respaldo y `wrangler deploy`) y comprobarlo en producción.

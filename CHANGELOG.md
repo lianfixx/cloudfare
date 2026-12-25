@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-25 · Bitácora: sitio de MILLA sin publicar por el Box sin saldo, límite de la nube y control en rojo
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 25/12/2026 sobre el sitio de MILLA («Analiza, razona, audita de fondo realmente y revisa que se cumpla con todo lo que te dije anteriormente palabra por palabra de manera perfecta»).
+- Cambios: la bitácora suma lo del 25/12/2026 (Box sin saldo, D1 y migración 0006 desde la nube, publicación fallida con 401 en la subida de archivos estáticos y la causa del control en rojo) y sus pendientes. `docs/configurar-entorno.md` agrega el token del entorno «Default», el límite de la nube para publicar Workers con archivos estáticos y el control en rojo en «Si algo falla». Esta entrada registra también los seis commits de la bitácora del 22 al 24/12/2026 (del 0def700 al 97f00d1), que se subieron sin entrada aquí y por eso dejaron rojo «Control entre IA».
+- Archivos: `docs/bitacora.md`, `docs/configurar-entorno.md`, `CHANGELOG.md`
+- Verificación: `python3 ia/verificar.py ci --base 97f00d1 --head HEAD` → aprobado; revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados.
+- Pendiente: Emi recarga el Box o decide otra vía para publicar; después Claude publica el sitio de MILLA.
+
 ## 2026-12-10 · Entorno Cloudflare por API: no_configurado
 
 - Agente: GitHub Actions (scripts/entorno_api.py)

@@ -123,7 +123,10 @@ Emi pidió que ni GitHub ni Cloudflare le vuelvan a pedir códigos ni aprobacion
 |---|---|---|
 | Computadora virtual de Emi (box «main») | «Proyectos de Emi (cf y wrangler)»: Workers, Pages, D1, R2, KV y lectura de la cuenta; sin dominios, DNS ni facturación; vence el 12-nov-2027 | `~/.bashrc` y `~/.profile` exportan `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` desde `~/.config/matriz/` |
 | Sesiones en la nube del proyecto APJ | El guardado en el formulario seguro del entorno «Accion Tlalnepantla» (vence el 12-nov-2027) | `CLOUDFLARE_API_TOKEN=proxy-injected` |
+| Sesiones en la nube con el entorno «Default» | El guardado en el formulario seguro de ese entorno; el 25-dic-2026 alcanzó Workers y D1 (lo demás sin revisar) | `CLOUDFLARE_API_TOKEN=proxy-injected` |
 | Mac de Emi | Ninguno: ahí `cf auth login` lo aprueba Emi una sola vez y la sesión se guarda | Sesión de `cf` |
+
+En una sesión en la nube, el proxy pone el token en **cada** llamada a la API de Cloudflare. Sirve para D1 (Time Travel, exportación, migraciones) y para leer la cuenta, pero `wrangler deploy` de un Worker con archivos estáticos falla con `401` en `/workers/assets/upload`, porque esa subida exige su propia llave temporal y el proxy la reemplaza (25-dic-2026). Esos Workers se publican desde el Box o la Mac.
 
 Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pide verificación): en la computadora virtual, la llave «Matriz administración (Claude)» lo hace por la API. Ver `docs/PANEL.md` («Mantenimiento sin códigos») en lianfixx/MATRIZ. Ningún valor se escribe en el repositorio, la bitácora ni el chat.
 
@@ -132,6 +135,7 @@ Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pid
 | Síntoma | Causa y solución |
 |---|---|
 | `zsh: no such file or directory: /plugin` | Escribiste un comando de Claude Code en la Terminal. Primero `claude`, y ya dentro, `/plugin …` |
+| «Control entre IA» en rojo después de subir la bitácora | El push no trae una entrada nueva en `CHANGELOG.md` con la línea «- Agente:». Va en el mismo commit; los rojos anteriores no se arreglan reescribiendo la historia |
 | `zsh: command not found: claude` | Falta Claude Code de terminal: `curl -fsSL https://claude.ai/install.sh \| bash`, cierra y abre la Terminal. Si sigue: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `command not found: cf` | Cierra y abre la Terminal. Si sigue, la carpeta global de npm no está en tu `PATH` (`npm prefix -g`) |
 | `EACCES` al instalar con npm | npm no tiene permiso en su carpeta. No uses `sudo`: instala Node desde nodejs.org o con nvm y repite |
