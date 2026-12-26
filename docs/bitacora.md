@@ -122,6 +122,10 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-25 | Claude (nube) | Con `--remote`, `wrangler d1 execute --file` no devuelve las filas de un `SELECT`, sólo un resumen | corregido en las guías | Para leer: `--json --command "$(cat archivo.sql)"`. Una receta de respaldo guardaba un archivo sin datos.
 - 2026-12-25 | Claude (nube) | D1 admite 100 parámetros por consulta: una lista `IN (?,?,…)` más larga responde error | corregido en el Panel de MILLA | Usar `IN (SELECT value FROM json_each(?))` con la lista en un solo parámetro. El mismo caso sigue en `panel-firma`; lo decide Emi.
 - 2026-12-25 | Claude (nube) | Tarea programada «Bandeja de MILLA»: de lunes a viernes, 7:13 y 16:13 de la Ciudad de México, cuenta lo pendiente en la bandeja y avisa al teléfono | creada y probada | Sólo conteos por la API, sin leer datos de personas ni escribir. Se apaga cuando esté activo el correo automático.
+- 2026-12-25 | Claude (nube) | `panel-firma` (Castorena): corregida la pantalla de Actividad y publicada con autorización de Emi | hecho | El arreglo vive en su propia rama. Pendiente: pasarlo a `main`; si se publica desde `main` antes, el error regresa.
+- 2026-12-25 | Claude (nube) | Probar los frenos de git dentro de un `git worktree` cambió la configuración local del repositorio principal | reparado | Un worktree comparte la configuración del repositorio. Los frenos se prueban en una copia aparte (`git clone`).
+- 2026-12-25 | Claude (nube) | Sitio de MILLA rediseñado y publicado con `deploy:nube`: sin iconos, escultura en 3D, páginas nuevas de áreas y diferenciadores | hecho | Sólo cambiaron los archivos públicos; base, secretos y cron siguen igual. Los 42 archivos en línea coinciden con el repositorio.
+- 2026-12-25 | Claude (nube) | El freno de secretos detuvo un commit: confundió constantes de three.js con números de tarjeta | resuelto sin tocar el freno | El archivo compilado ya no se guarda en el repositorio: se genera antes de probar o publicar. Quien publique usa `npm run deploy`, no `npx wrangler deploy` a secas.
 
 ## Pendientes
 
@@ -134,6 +138,7 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
 - Emi: volver a entrar a la bandeja del sitio de MILLA (la publicación cerró las sesiones). Después, desde su teléfono, enviar un mensaje y pedir una cita de prueba; luego, suprimirlos desde la bandeja.
 - Emi: crear la automatización de Issues del sitio de MILLA (necesita un destino suyo) o, mientras tanto, revisar Issues y la bandeja a diario.
+- Emi: decir si se pasa a `main` el arreglo de Actividad de `panel-firma` (rama aparte, ya publicado).
 - Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.
 - Emi (opcional): conectar `panel-milla` y `millabogados` con GitHub en Cloudflare para publicar con cada push (pasos en `docs/CLOUDFLARE.md` del sitio). Ya no hace falta para publicar. No publicar los commits b8ee94e ni 5fd78e4 del sitio: no arrancan.
 - Emi: decidir qué hacer con el Box antes del 24-ene-2027, cuando se borra si sigue dormido.
