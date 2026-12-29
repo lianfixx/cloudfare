@@ -126,6 +126,10 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-25 | Claude (nube) | Probar los frenos de git dentro de un `git worktree` cambió la configuración local del repositorio principal | reparado | Un worktree comparte la configuración del repositorio. Los frenos se prueban en una copia aparte (`git clone`).
 - 2026-12-25 | Claude (nube) | Sitio de MILLA rediseñado y publicado con `deploy:nube`: sin iconos, escultura en 3D, páginas nuevas de áreas y diferenciadores | hecho | Sólo cambiaron los archivos públicos; base, secretos y cron siguen igual. Los 42 archivos en línea coinciden con el repositorio.
 - 2026-12-25 | Claude (nube) | El freno de secretos detuvo un commit: confundió constantes de three.js con números de tarjeta | resuelto sin tocar el freno | El archivo compilado ya no se guarda en el repositorio: se genera antes de probar o publicar. Quien publique usa `npm run deploy`, no `npx wrangler deploy` a secas.
+- 2026-12-29 | Claude (nube) | `panel-firma` (Castorena): el arreglo de Actividad pasó a `main` con autorización de Emi | hecho | Ya se puede publicar desde `main` sin que el error regrese.
+- 2026-12-29 | Claude (nube) | Sitio de MILLA: la asesoría virtual es el tema principal, el Buzón se eliminó y la dirección que recibía mensajes responde 410 | publicado con `deploy:nube` | Sólo cambiaron el código y los archivos públicos; la base y el cron siguen igual.
+- 2026-12-29 | Claude (nube) | El secreto de Turnstile del sitio de MILLA se volvió a cargar desde el propio widget | hecho | Se lee por la API y se pasa a `wrangler secret put` por entrada estándar, sin imprimirlo. Así quedan iguales el widget y el Worker, cosa que no se puede comprobar de otro modo.
+- 2026-12-29 | Claude (nube) | Con «movimiento reducido» un texto cambiaba de tamaño al cargar | resuelto | `transition-duration` mínima para todos los elementos también anima el tamaño de letra. En ese modo se usa `transition:none`.
 
 ## Pendientes
 
@@ -136,9 +140,8 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: dar de alta el dominio de envío en Resend y sus registros en IONOS (guía entregada el 22-dic); luego Claude configura el remitente y publica.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).
-- Emi: volver a entrar a la bandeja del sitio de MILLA (la publicación cerró las sesiones). Después, desde su teléfono, enviar un mensaje y pedir una cita de prueba; luego, suprimirlos desde la bandeja.
+- Emi: volver a entrar a la bandeja del sitio de MILLA (la publicación cerró las sesiones). Después, desde su teléfono, pedir una cita de prueba; luego, suprimirla desde la bandeja.
 - Emi: crear la automatización de Issues del sitio de MILLA (necesita un destino suyo) o, mientras tanto, revisar Issues y la bandeja a diario.
-- Emi: decir si se pasa a `main` el arreglo de Actividad de `panel-firma` (rama aparte, ya publicado).
 - Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.
 - Emi (opcional): conectar `panel-milla` y `millabogados` con GitHub en Cloudflare para publicar con cada push (pasos en `docs/CLOUDFLARE.md` del sitio). Ya no hace falta para publicar. No publicar los commits b8ee94e ni 5fd78e4 del sitio: no arrancan.
 - Emi: decidir qué hacer con el Box antes del 24-ene-2027, cuando se borra si sigue dormido.

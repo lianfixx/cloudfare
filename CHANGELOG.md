@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-29 · Bitácora: sitio de MILLA publicado sin Buzón y arreglo de Castorena en `main`
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 28/12/2026 sobre el sitio de MILLA.
+- Cambios: cuatro líneas nuevas en la bitácora; se quita el pendiente de Actividad de `panel-firma` y se corrige el de la prueba desde el teléfono, porque el Buzón ya no existe.
+- Archivos: `docs/bitacora.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: lo de Emi está en «Pendientes» de la bitácora.
+
 ## 2026-12-25 · Bitácora: Panel y sitio de MILLA publicados desde la nube, y aviso diario de la bandeja
 
 - Agente: Claude Code (sesión en la nube)
