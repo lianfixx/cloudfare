@@ -132,6 +132,11 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-29 | Claude (nube) | Con «movimiento reducido» un texto cambiaba de tamaño al cargar | resuelto | `transition-duration` mínima para todos los elementos también anima el tamaño de letra. En ese modo se usa `transition:none`.
 - 2026-12-29 | Claude (nube) | Sitio de MILLA: vuelve la portada original, con la escultura en 3D y menos texto | publicado con `deploy:nube` | Sólo cambiaron archivos públicos; el servidor, la base y el cron siguen igual.
 - 2026-12-29 | Claude (nube) | Un minuto después de publicar, algunas peticiones todavía recibían la versión anterior, incluidos archivos nuevos en 404 | se resolvió solo | La publicación tarda en llegar a todos los servidores de Cloudflare. Antes de comparar los archivos en línea, repetir la lectura hasta que todas las respuestas sean de la versión nueva; aquí tomó unos dos minutos.
+- 2026-12-29 | Claude (nube) | Panel de MILLA con avisos de citas en el teléfono (Web Push) | publicado | Orden que funcionó: copia de la base, probar en una base aparte la copia y la migración, aplicar la migración, publicar el código y al final el secreto de los avisos por entrada estándar. `panel-firma` no se tocó.
+- 2026-12-29 | Claude (nube) | Sitio de MILLA: textos nuevos, descansos de ley, solicitudes todos los días y cortes de pantalla en `em` | publicado con `deploy:nube` | Comprobado sólo con lecturas: los archivos en línea son iguales a los del repositorio.
+- 2026-12-29 | Claude (nube) | Una consulta previa a publicar falló por el nombre de una tabla y la publicación siguió de todos modos | sin efectos | Al encadenar comprobación y publicación se usa `&&`, para que una falla detenga lo demás.
+- 2026-12-29 | Claude (nube) | La revisión diaria de la bandeja de MILLA ahora también comprueba que el sitio abra y que haya horarios | hecho | Corrida de prueba sin novedades. La API de Cloudflare respondió «throttling» (código 971) al primer intento y pasó al repetir un minuto después; por eso la tarea reintenta antes de avisar.
+- 2026-12-29 | Claude (nube) | El dominio anterior de MILLA apunta a direcciones de Cloudflare que no son de su cuenta | por decidir (Emi) | Si se pasa el DNS a la cuenta, ese registro no se importa con proxy, porque da error 1000. Los de correo se copian tal cual y se comparan antes de cambiar los servidores de nombres.
 
 ## Pendientes
 
@@ -139,6 +144,8 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Recibir el reporte de Muse y registrarlo aquí.
 - Emi: registrar millabogados.mx para conectarlo al sitio de MILLA y crear su correo.
 - Emi: cambiar la contraseña del Panel de MILLA y activar su segundo factor.
+- Emi: instalar el Panel de MILLA en su iPhone, activar los avisos y mandar una prueba.
+- Emi: decidir si el DNS del dominio anterior de MILLA pasa a su cuenta de Cloudflare.
 - Emi: dar de alta el dominio de envío en Resend y sus registros en IONOS (guía entregada el 22-dic); luego Claude configura el remitente y publica.
 - Emi: agregar lianfixx/cloudfare a los repositorios de la tarea «Actualizar entorno Cloudflare» (sin eso su push da 403).
 - Emi: guardar el secreto `ANTHROPIC_API_KEY` en lianfixx/cloudfare y pegar al inicio de la tarea el párrafo de `docs/relevo-api.md`. Conviene mover la tarea a una hora después del workflow (ver ese documento).

@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-29 · Bitácora: Panel de MILLA con avisos y sitio publicados
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 29/12/2026: «Que todo esté listo para ejecución».
+- Cambios: cinco líneas nuevas en la bitácora y dos pendientes de Emi.
+- Archivos: `docs/bitacora.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: lo de Emi está en «Pendientes» de la bitácora.
+
 ## 2026-12-29 · Bitácora: portada original del sitio de MILLA publicada
 
 - Agente: Claude Code (sesión en la nube)
