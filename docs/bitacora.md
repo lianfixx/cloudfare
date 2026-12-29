@@ -130,6 +130,8 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-29 | Claude (nube) | Sitio de MILLA: la asesoría virtual es el tema principal, el Buzón se eliminó y la dirección que recibía mensajes responde 410 | publicado con `deploy:nube` | Sólo cambiaron el código y los archivos públicos; la base y el cron siguen igual.
 - 2026-12-29 | Claude (nube) | El secreto de Turnstile del sitio de MILLA se volvió a cargar desde el propio widget | hecho | Se lee por la API y se pasa a `wrangler secret put` por entrada estándar, sin imprimirlo. Así quedan iguales el widget y el Worker, cosa que no se puede comprobar de otro modo.
 - 2026-12-29 | Claude (nube) | Con «movimiento reducido» un texto cambiaba de tamaño al cargar | resuelto | `transition-duration` mínima para todos los elementos también anima el tamaño de letra. En ese modo se usa `transition:none`.
+- 2026-12-29 | Claude (nube) | Sitio de MILLA: vuelve la portada original, con la escultura en 3D y menos texto | publicado con `deploy:nube` | Sólo cambiaron archivos públicos; el servidor, la base y el cron siguen igual.
+- 2026-12-29 | Claude (nube) | Un minuto después de publicar, algunas peticiones todavía recibían la versión anterior, incluidos archivos nuevos en 404 | se resolvió solo | La publicación tarda en llegar a todos los servidores de Cloudflare. Antes de comparar los archivos en línea, repetir la lectura hasta que todas las respuestas sean de la versión nueva; aquí tomó unos dos minutos.
 
 ## Pendientes
 

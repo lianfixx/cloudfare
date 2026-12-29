@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-29 · Bitácora: portada original del sitio de MILLA publicada
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 29/12/2026 sobre la portada del sitio de MILLA.
+- Cambios: dos líneas nuevas en la bitácora.
+- Archivos: `docs/bitacora.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos, IDs de cuenta ni dominios privados; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: lo de Emi está en «Pendientes» de la bitácora.
+
 ## 2026-12-29 · Bitácora: sitio de MILLA publicado sin Buzón y arreglo de Castorena en `main`
 
 - Agente: Claude Code (sesión en la nube)
