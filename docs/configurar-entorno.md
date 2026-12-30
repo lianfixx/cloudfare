@@ -122,6 +122,7 @@ Emi pidió que ni GitHub ni Cloudflare le vuelvan a pedir códigos ni aprobacion
 | Dónde | Token | Cómo lo toma `cf` (y `wrangler`) |
 |---|---|---|
 | Computadora virtual de Emi (box «main») | «Proyectos de Emi (cf y wrangler)»: Workers, Pages, D1, R2, KV y lectura de la cuenta; sin dominios, DNS ni facturación; vence el 12-nov-2027 | `~/.bashrc` y `~/.profile` exportan `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` desde `~/.config/matriz/` |
+| Computadora virtual de Emi, sólo para el dominio de MILLA | «MILLA dominio (temporal, Claude)»: zona, DNS, ajustes y bots en edición y certificados en lectura, de una sola zona; vence el 29-ene-2027 | `~/.config/matriz/cloudflare-milla-dominio`, sin exportarla; la leen los scripts de esa tarea |
 | Sesiones en la nube del proyecto APJ | El guardado en el formulario seguro del entorno «Accion Tlalnepantla» (vence el 12-nov-2027) | `CLOUDFLARE_API_TOKEN=proxy-injected` |
 | Sesiones en la nube con el entorno «Default» | El guardado en el formulario seguro de ese entorno; el 25-dic-2026 alcanzó Workers y D1 (lo demás sin revisar) | `CLOUDFLARE_API_TOKEN=proxy-injected` |
 | Mac de Emi | Ninguno: ahí `cf auth login` lo aprueba Emi una sola vez y la sesión se guarda | Sesión de `cf` |
