@@ -137,6 +137,9 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-29 | Claude (nube) | Una consulta previa a publicar falló por el nombre de una tabla y la publicación siguió de todos modos | sin efectos | Al encadenar comprobación y publicación se usa `&&`, para que una falla detenga lo demás.
 - 2026-12-29 | Claude (nube) | La revisión diaria de la bandeja de MILLA ahora también comprueba que el sitio abra y que haya horarios | hecho | Corrida de prueba sin novedades. La API de Cloudflare respondió «throttling» (código 971) al primer intento y pasó al repetir un minuto después; por eso la tarea reintenta antes de avisar.
 - 2026-12-29 | Claude (nube) | El dominio anterior de MILLA apunta a direcciones de Cloudflare que no son de su cuenta | por decidir (Emi) | Si se pasa el DNS a la cuenta, ese registro no se importa con proxy, porque da error 1000. Los de correo se copian tal cual y se comparan antes de cambiar los servidores de nombres.
+- 2026-12-30 | Emi | Autorizó mover el DNS del dominio del sitio de MILLA a su cuenta de Cloudflare; el dominio y el correo se quedan en su registrador | en curso | El plan revisado está en `docs/CLOUDFLARE.md` del repositorio del sitio.
+- 2026-12-30 | Claude (nube) | Alta de la zona por API con el token del entorno «Default» | rechazada | Falta `com.cloudflare.api.account.zone.create`. Ese token lee zonas y edita Workers y D1; no crea zonas, no edita DNS y no cambia los dominios de un widget de Turnstile (código 10000 en el `PUT`). No se creó ni cambió nada.
+- 2026-12-30 | Claude (nube) | Un dominio que ya es «custom hostname» de otro servicio sobre Cloudflare (ChatGPT Sites, por ejemplo) gana a los DNS de la zona propia | aprendizaje | Mover el DNS puede no bastar para que la raíz abra el sitio nuevo: hay que pedirle a ese servicio que la suelte. `www`, si no está registrado allá, no tiene el problema.
 
 ## Pendientes
 
@@ -154,3 +157,4 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - Emi: decidir si el Box recibe una llave nueva de solo lectura para GitHub.
 - Emi (opcional): conectar `panel-milla` y `millabogados` con GitHub en Cloudflare para publicar con cada push (pasos en `docs/CLOUDFLARE.md` del sitio). Ya no hace falta para publicar. No publicar los commits b8ee94e ni 5fd78e4 del sitio: no arrancan.
 - Emi: decidir qué hacer con el Box antes del 24-ene-2027, cuando se borra si sigue dormido.
+- Emi: decidir si Claude crea, con la llave de administración del Box, una llave temporal para dar de alta el dominio de MILLA y sus DNS; y mandar la lista de DNS de su registrador.
