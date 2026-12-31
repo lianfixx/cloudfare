@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-31 · Bitácora: dominio nuevo de MILLA activo y sitio publicado
+
+- Agente: Claude Code (sesión en la nube)
+- Solicitud: regla de registro automático de `CLAUDE.md` (decisión de Emi, 11/11/2026), dentro del encargo de Emi del 30/12/2026: «Hazlo tú».
+- Cambios: cuatro líneas en la bitácora, un pendiente actualizado y una fila en «Si algo falla».
+- Archivos: `docs/bitacora.md`, `docs/configurar-entorno.md`, `CHANGELOG.md`
+- Verificación: revisión manual del diff → sin claves, correos ni IDs de cuenta; `python3 ia/verificar.py ci` → aprobado.
+- Pendiente: lo de Emi está en «Pendientes» de la bitácora.
+
 ## 2026-12-30 · Bitácora: dominio nuevo de MILLA dado de alta, falta activarlo
 
 - Agente: Claude Code (sesión en la nube)

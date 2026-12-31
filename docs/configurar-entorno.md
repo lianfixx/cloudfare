@@ -142,6 +142,7 @@ Crear, renovar o ponerle vencimiento a un token ya no requiere el panel (que pid
 | `wrangler d1 execute --remote --file` no muestra las filas de un `SELECT` | Con `--file` sólo devuelve un resumen. Para leer: `--json --command "$(cat archivo.sql)"` |
 | Workers Builds falla al instalar: «npm ci can only install packages when… are in sync» | Cloudflare instala con npm 10.9.2 aunque use Node 24. Fija `"packageManager": "npm@<versión exacta>"` en `package.json` y ensaya con esa versión |
 | Workers Builds advierte «Failed to match Worker name» | El repositorio está conectado a otro Worker y publicaría ahí. Conéctalo al que dice la configuración |
+| La consola del navegador dice que se bloqueó `static.cloudflareinsights.com/beacon.min.js` en un dominio recién activado | Cloudflare enciende Web Analytics sola en las zonas Free. Apágala con `PATCH /zones/{id}/settings/rum` y `{"value":"off"}`, aunque el ajuste ya diga «off» |
 | `zsh: command not found: claude` | Falta Claude Code de terminal: `curl -fsSL https://claude.ai/install.sh \| bash`, cierra y abre la Terminal. Si sigue: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc` |
 | `command not found: cf` | Cierra y abre la Terminal. Si sigue, la carpeta global de npm no está en tu `PATH` (`npm prefix -g`) |
 | `EACCES` al instalar con npm | npm no tiene permiso en su carpeta. No uses `sudo`: instala Node desde nodejs.org o con nvm y repite |

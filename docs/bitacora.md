@@ -144,12 +144,16 @@ Formato: `fecha | quién | qué pasó | resultado | aprendizaje o pendiente`
 - 2026-12-30 | Claude (Box) | Llave «MILLA dominio (temporal, Claude)» creada por API y, ya con la zona creada, limitada a esa zona | hecho | Zona, DNS, ajustes y bots en edición; certificados en lectura. Vence el 29-ene-2027. Primero se corrió en seco.
 - 2026-12-30 | Claude (Box y nube) | Alta de la zona del dominio nuevo de MILLA en plan Free, con sus registros de correo, sus ajustes y el Worker del sitio en la raíz y `www` | hecho, falta activar | Queda en «pending» hasta que Emi cambie los servidores DNS en su registrador. En Free una zona sin activar se borra a los 28 días.
 - 2026-12-30 | Claude (nube) | `PUT /accounts/{id}/workers/domains` con la zona en «pending» | aprendizaje | La documentación pide una zona activa, pero la API lo acepta: crea los registros y pide el certificado, que espera a la activación. Así la página puede abrir en cuanto cambian los servidores. El token de la nube alcanza para esto; no para leer ni editar DNS.
+- 2026-12-31 | Claude (Box) | Servidores DNS del dominio nuevo de MILLA cambiados en su registrador, por encargo de Emi | hecho | La zona pasó a «Active» en minutos. Los registros de correo se compararon antes y se consultaron después en el DNS público; son los mismos. Un correo de ida y otro de vuelta llegaron bien.
+- 2026-12-31 | Claude (nube) | Sitio de MILLA publicado en su dominio, con marcador de Time Travel y 154 de 154 pruebas | hecho | Abre con certificado propio, y `http` y `www` redirigen. La revisión diaria de la bandeja ya usa esa dirección; corrida de prueba sin novedades.
+- 2026-12-31 | Claude (nube) | Al activarse una zona Free, Cloudflare enciende Web Analytics y mete `beacon.min.js` en las páginas | resuelto | `GET /zones/{id}/settings/rum` decía «off» aunque el script salía, porque nadie lo había guardado (`site_tag` vacío). Con `PATCH` y `{"value":"off"}` dejó de salir en menos de un minuto.
+- 2026-12-31 | Claude (nube) | Dos sesiones de Claude usan la misma ventana del navegador del Box y se mueven la página una a la otra | aprendizaje | Abrir una pestaña propia y pasar su id en `tab`. En el perfil del Box, `google-chrome --user-data-dir=<el del perfil abierto> --new-window <dirección>`; sin ese dato abre otro Chrome sin sesiones.
 
 ## Pendientes
 
 - Emi: pegar a Muse la versión nueva de `docs/prompt-muse.md` (la anterior tenía el orden de pasos mal y pedía el correo en la bitácora).
 - Recibir el reporte de Muse y registrarlo aquí.
-- Emi: crear el correo del dominio nuevo de MILLA y cambiar los servidores DNS en su registrador antes del 27-ene-2027. Después, Claude publica el sitio y comprueba dominio, certificado y correo (pasos en `docs/PENDIENTES.md` del repositorio del sitio).
+- Emi: poner una contraseña suya al correo del dominio nuevo de MILLA (pasos en `docs/PENDIENTES.md` del repositorio del sitio). La llave temporal de DNS vence sola el 29-ene-2027.
 - Emi: cambiar la contraseña del Panel de MILLA y activar su segundo factor.
 - Emi: instalar el Panel de MILLA en su iPhone, activar los avisos y mandar una prueba.
 - Emi: dar de alta el dominio de envío en Resend; luego Claude pone sus registros en Cloudflare, configura el remitente y publica.
